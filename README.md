@@ -1,6 +1,8 @@
 # NexCore s-ui
 
-**简体中文** | [English](README.en.md) | [日本語](README.ja.md) | [繁體中文](README.zh-TW.md)
+**简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)<br>
+[Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Bahasa Indonesia](README.id.md) · [العربية](README.ar.md)<br>
+[Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [Українська](README.uk.md) · [فارسی](README.fa.md) · [ภาษาไทย](README.th.md) · [Polski](README.pl.md)
 
 基于 [alireza0/s-ui](https://github.com/alireza0/s-ui) 二开的 sing-box 节点控制面板,以
 **API 优先 + 自动化部署 + 主控互通**为目标。适合自部署节点服务器,把它接入业务系统/
@@ -8,9 +10,23 @@
 
 > 与原版的差异:前端 Vue 3 + Element Plus 完整重写、无人值守 install.sh / update.sh、
 > 默认凭据全随机、首装即随机端口、`/api/v1/*` 完整 REST 体系且 **与
-> [nexcore-x-ui](https://github.com/DoBestone/nexcore-x-ui) 主控对接代码 100% 兼容**、
+> [nexcore-x-ui](https://github.com/Tovanix2021/nexcore-x-ui) 主控对接代码 100% 兼容**、
 > Cloudflare API Token 一键 DNS-01 自动签证书 + 自动续签、API 调用日志审计、
 > 内嵌 API 文档,与上游 `s-ui` 路径 / 服务名 / 端口完全独立,可同机共存。
+
+## Tovanix（推广）
+
+- **[代理订阅](https://tovanix.com/product/proxyhost)**：不想自己维护节点？一份订阅覆盖多个地区，用 Tovanix App 直接连接，或将订阅链接导入 sing-box、Clash 等客户端。
+- **[云服务](https://tovanix.com/product/cloud)**：准备自建节点？按地区和配置挑选轻量应用服务器、VPS 或物理服务器，部署自己的 NexCore s-ui 面板。
+
+| VPS 的 IP 类型 | 在售地区（2026 年 12 月） |
+| --- | --- |
+| 住宅 IP | 中国香港、中国台湾、日本、韩国、越南、美国、英国、德国 |
+| 原生 IP | 中国香港、中国台湾、日本、韩国、新加坡、越南、美国、英国、德国 |
+| 双 ISP | 中国香港、中国台湾、日本、韩国、马来西亚、菲律宾、越南、美国、英国、德国、法国、西班牙 |
+| 动态住宅 IP | 中国台湾 |
+
+[查看 VPS 套餐与月费 →](https://tovanix.com/product/cloud/vps) 可按地区和 IP 类型筛选，具体供应以套餐页为准。
 
 ---
 
@@ -27,19 +43,19 @@
 ## 一键安装
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh)
 ```
 
 指定版本:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh) v1.0.0
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh) v1.0.0
 ```
 
 强制重装(覆盖二进制,**保留 db**):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh) --force
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh) --force
 ```
 
 安装结束后脚本会**直接打印登录信息**(随机用户名 / 随机密码 / 面板 URI),形如:
@@ -220,7 +236,7 @@ curl -H "Authorization: Bearer $TOKEN" $BASE/clients/alice/traffic
 
 ## 与 nexcore-x-ui 主控对接
 
-`/api/v1` 完全镜像 [nexcore-x-ui](https://github.com/DoBestone/nexcore-x-ui) 的 REST 形态:
+`/api/v1` 完全镜像 [nexcore-x-ui](https://github.com/Tovanix2021/nexcore-x-ui) 的 REST 形态:
 **同路径布局、同鉴权头、同响应壳、同状态码、同错误码命名、unix 毫秒时间戳**。
 为 x-ui 写的主控对接代码可直接指向本节点,无需修改:
 
@@ -250,8 +266,8 @@ nexcore-s-ui update v1.0.0     # 升级 / 降级到指定 tag
 一键脚本(无需先装 CLI,适合自动化批量升级):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/update.sh)
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/update.sh) v1.0.0
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/update.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/update.sh) v1.0.0
 ```
 
 `update.sh` 与 `install.sh` 的区别:不动 `db/`(数据库 + TLS + 客户端记录完整保留)、
@@ -279,7 +295,7 @@ migrate → 启服务**。完整重装请改用 `install.sh --force`。
 | `SUI_BIN_FOLDER` | `bin` | sing-box 子进程目录 |
 | `SUI_LOG_LEVEL` | `info` | `debug` / `info` / `warn` / `error` |
 | `SUI_DEBUG` | `false` | 调试模式 |
-| `GH_OWNER` / `GH_REPO` | `DoBestone` / `nexcore-s-ui` | 自更新源(install.sh / update.sh) |
+| `GH_OWNER` / `GH_REPO` | 见脚本: [install.sh](install.sh) / [update.sh](update.sh) | 自更新源(install.sh / update.sh) |
 | `INSTALL_DIR` | `/usr/local/nexcore-s-ui` | 自定义安装目录(install.sh / update.sh) |
 
 ---
@@ -308,7 +324,7 @@ migrate → 启服务**。完整重装请改用 `install.sh --force`。
 ## 开发
 
 ```bash
-git clone https://github.com/DoBestone/nexcore-s-ui.git
+git clone https://github.com/Tovanix2021/nexcore-s-ui.git
 cd nexcore-s-ui
 ./build.sh
 ```

@@ -1,6 +1,8 @@
 # NexCore s-ui
 
-[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | **繁體中文**
+[简体中文](README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)<br>
+[Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Bahasa Indonesia](README.id.md) · [العربية](README.ar.md)<br>
+[Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [Українська](README.uk.md) · [فارسی](README.fa.md) · [ภาษาไทย](README.th.md) · [Polski](README.pl.md)
 
 基於 [alireza0/s-ui](https://github.com/alireza0/s-ui) 二次開發的 sing-box 節點控制面板,以
 **API 優先 + 自動化部署 + 主控互通**為目標。適合自行部署節點伺服器,將其接入業務系統/
@@ -8,9 +10,23 @@
 
 > 與原版的差異:前端 Vue 3 + Element Plus 完整重寫、無人值守 install.sh / update.sh、
 > 預設帳密全隨機、首次安裝即隨機連接埠、`/api/v1/*` 完整 REST 體系且 **與
-> [nexcore-x-ui](https://github.com/DoBestone/nexcore-x-ui) 主控串接程式碼 100% 相容**、
+> [nexcore-x-ui](https://github.com/Tovanix2021/nexcore-x-ui) 主控串接程式碼 100% 相容**、
 > Cloudflare API Token 一鍵 DNS-01 自動簽發憑證 + 自動續期、API 呼叫日誌稽核、
 > 內嵌 API 文件,與上游 `s-ui` 路徑 / 服務名稱 / 連接埠完全獨立,可同機共存。
+
+## Tovanix（推廣）
+
+- **[代理訂閱](https://tovanix.com/product/proxyhost)**：不想自己維護節點？一份訂閱涵蓋多個地區，可用 Tovanix App 直接連線，或將訂閱連結匯入 sing-box、Clash 等用戶端。
+- **[雲服務](https://tovanix.com/product/cloud)**：打算自架節點？依地區和規格挑選輕量應用伺服器、VPS 或實體伺服器，部署自己的 NexCore s-ui 面板。
+
+| VPS 的 IP 類型 | 供應地區（2026 年 12 月） |
+| --- | --- |
+| 住宅 IP | 中國香港、中國台灣、日本、南韓、越南、美國、英國、德國 |
+| 原生 IP | 中國香港、中國台灣、日本、南韓、新加坡、越南、美國、英國、德國 |
+| 雙 ISP | 中國香港、中國台灣、日本、南韓、馬來西亞、菲律賓、越南、美國、英國、德國、法國、西班牙 |
+| 動態住宅 IP | 中國台灣 |
+
+[查看 VPS 方案與月費 →](https://tovanix.com/product/cloud/vps) 可依地區和 IP 類型篩選，實際供應情況以方案頁面為準。
 
 ---
 
@@ -27,37 +43,30 @@
 ## 一鍵安裝
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh)
 ```
 
 指定版本:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh) v1.0.0
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh) v1.0.0
 ```
 
 強制重新安裝(覆寫二進位檔,**保留 db**):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh) --force
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh) --force
 ```
 
 安裝結束後腳本會**直接印出登入資訊**(隨機使用者名稱 / 隨機密碼 / 面板 URI),如下所示:
 
 ```
-═════════════════════════════════════════════
-  nexcore-s-ui 已部署
-═════════════════════════════════════════════
-Current panel settings:
-        Panel port:      3095
-        Panel path:      /app/
-
-访问地址:
-http://1.2.3.4:3095/app/
-
-首装明文凭据 (★ 立即记录,后续只能 nexcore-s-ui 菜单重置):
-  用户名: admin_a3f9k2
-  密 码:  9KqL4mPzN2vR
+NexCore s-ui
+面板連接埠: 3095
+面板路徑: /app/
+面板網址: http://1.2.3.4:3095/app/
+使用者名稱: admin_a3f9k2
+密碼: 9KqL4mPzN2vR
 ```
 
 這組帳密**僅顯示這一次**,關閉終端機後就再也看不到了 — 請立即記錄。
@@ -70,30 +79,30 @@ http://1.2.3.4:3095/app/
 
 ### 服務控制
 ```text
-nexcore-s-ui                  进入交互菜单
-nexcore-s-ui start|stop|restart  启停服务
-nexcore-s-ui status           状态摘要
-nexcore-s-ui enable|disable   开机自启
-nexcore-s-ui log              查看日志
+nexcore-s-ui                      開啟互動式選單
+nexcore-s-ui start|stop|restart   啟動、停止或重新啟動
+nexcore-s-ui status               顯示狀態
+nexcore-s-ui enable|disable       啟用或停用開機自動啟動
+nexcore-s-ui log                  顯示日誌
 ```
 
 ### 安裝生命週期
 ```text
-nexcore-s-ui install [tag]    安装 / 升级
-nexcore-s-ui update [tag]     等价于 install (db 自动保留)
-nexcore-s-ui uninstall        卸载(连数据一起删)
+nexcore-s-ui install [tag]   安裝或升級
+nexcore-s-ui update [tag]    操作與安裝相同，保留資料庫
+nexcore-s-ui uninstall       移除程式並刪除資料
 ```
 
 ### 帳密 / 連接埠
 
 ```text
-sui admin -show                              显示当前管理员
-sui admin -username <u> -password <p>        修改账号密码
-sui setting -port <N>                        改面板端口
-sui setting -path </app/>                    改面板路径
-sui setting -subPort <N>                     改订阅端口
-sui setting -show                            显示所有 settings
-sui uri                                      打印面板访问 URL(含 LAN / 公网)
+sui admin -show                         顯示目前的管理員
+sui admin -username <u> -password <p>   變更使用者名稱與密碼
+sui setting -port <N>                   變更面板連接埠
+sui setting -path </app/>               變更面板路徑
+sui setting -subPort <N>                變更訂閱連接埠
+sui setting -show                       顯示設定
+sui uri                                 顯示區域網路及公開網址
 ```
 
 > `sui` 是底層二進位檔(`/usr/local/nexcore-s-ui/sui`),`nexcore-s-ui` 是 systemd /
@@ -143,18 +152,18 @@ API 呼叫版:
 ```bash
 TOKEN=...  ; CF=...  ; BASE=http://node:3095/app/api/v1
 
-# 1) 查可签发的 zone
+# 列出 DNS 區域
 curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X POST -d "{\"token\":\"$CF\"}" $BASE/sui/cloudflare/zones
 
-# 2) 加 A 记录(随机前缀)
+# 以隨機前綴新增 A 記錄
 curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X POST $BASE/sui/cloudflare/dns/upsert-a -d "{
     \"token\":\"$CF\",\"zoneId\":\"<zone-id>\",
     \"random\":true,\"prefix\":\"nodeA\",
     \"ip\":\"1.2.3.4\",\"proxied\":false}"
 
-# 3) 生成内嵌 ACME 配置的 TLS 记录
+# 建立含 ACME 設定的 TLS 項目
 curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X POST $BASE/sui/cloudflare/tls/issue -d "{
     \"name\":\"cf-auto\",\"fqdn\":\"nodeA-x9k3m2.example.com\",
@@ -199,20 +208,20 @@ curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
 ```bash
 TOKEN=...  ; BASE=http://node:3095/app/api/v1
 
-# 健康
+# 健康狀態檢查
 curl $BASE/health
 
-# 当前身份
+# 目前身分
 curl -H "Authorization: Bearer $TOKEN" $BASE/me
 
-# 列出所有入站
+# 列出入站項目
 curl -H "Authorization: Bearer $TOKEN" $BASE/inbounds
 
-# 改面板订阅端口
+# 變更訂閱連接埠
 curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X PATCH $BASE/settings -d '{"subPort":3199}'
 
-# 客户端流量
+# 用戶端流量
 curl -H "Authorization: Bearer $TOKEN" $BASE/clients/alice/traffic
 ```
 
@@ -220,16 +229,16 @@ curl -H "Authorization: Bearer $TOKEN" $BASE/clients/alice/traffic
 
 ## 與 nexcore-x-ui 主控串接
 
-`/api/v1` 完全鏡像 [nexcore-x-ui](https://github.com/DoBestone/nexcore-x-ui) 的 REST 形態:
+`/api/v1` 完全鏡像 [nexcore-x-ui](https://github.com/Tovanix2021/nexcore-x-ui) 的 REST 形態:
 **同路徑佈局、同驗證標頭、同回應外殼、同狀態碼、同錯誤碼命名、unix 毫秒時間戳記**。
 為 x-ui 撰寫的主控串接程式碼可直接指向本節點,無需修改:
 
 ```diff
-- HOST=https://x-node.example.com/api/v1     # nexcore-x-ui 节点
-+ HOST=https://s-node.example.com/app/api/v1 # nexcore-s-ui 节点
-  # 同样的 Authorization: Bearer <token>
-  # 同样的 {data} / {error,code,message} 响应壳
-  # 同样的 HTTP 状态码语义
+- HOST=https://x-node.example.com/api/v1     # nexcore-x-ui
++ HOST=https://s-node.example.com/app/api/v1 # nexcore-s-ui
+  # Authorization: Bearer <token>
+  # {data} / {error,code,message}
+  # HTTP
 ```
 
 差異只在 schema 層:`/inbounds` 回傳的 settings 是 sing-box 協定(而非 xray),
@@ -243,15 +252,15 @@ curl -H "Authorization: Bearer $TOKEN" $BASE/clients/alice/traffic
 CLI(已安裝的機器):
 
 ```bash
-nexcore-s-ui update            # 升级到最新 release
-nexcore-s-ui update v1.0.0     # 升级 / 降级到指定 tag
+nexcore-s-ui update            # 最新版本
+nexcore-s-ui update v1.0.0     # 指定標籤
 ```
 
 一鍵腳本(無需先安裝 CLI,適合自動化批次升級):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/update.sh)
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/update.sh) v1.0.0
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/update.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/update.sh) v1.0.0
 ```
 
 `update.sh` 與 `install.sh` 的差異:不動 `db/`(資料庫 + TLS + 用戶端記錄完整保留)、
@@ -279,7 +288,7 @@ migrate → 啟動服務**。完整重新安裝請改用 `install.sh --force`。
 | `SUI_BIN_FOLDER` | `bin` | sing-box 子行程目錄 |
 | `SUI_LOG_LEVEL` | `info` | `debug` / `info` / `warn` / `error` |
 | `SUI_DEBUG` | `false` | 除錯模式 |
-| `GH_OWNER` / `GH_REPO` | `DoBestone` / `nexcore-s-ui` | 自動更新來源(install.sh / update.sh) |
+| `GH_OWNER` / `GH_REPO` | 見指令碼: [install.sh](install.sh) / [update.sh](update.sh) | 自動更新來源(install.sh / update.sh) |
 | `INSTALL_DIR` | `/usr/local/nexcore-s-ui` | 自訂安裝目錄(install.sh / update.sh) |
 
 ---
@@ -308,7 +317,7 @@ migrate → 啟動服務**。完整重新安裝請改用 `install.sh --force`。
 ## 開發
 
 ```bash
-git clone https://github.com/DoBestone/nexcore-s-ui.git
+git clone https://github.com/Tovanix2021/nexcore-s-ui.git
 cd nexcore-s-ui
 ./build.sh
 ```
@@ -322,7 +331,7 @@ cd nexcore-s-ui
 ```bash
 cd frontend
 npm i
-npm run dev    # vite dev server, 默认 :3000,代理 /app/api → :3095
+npm run dev    # Vite :3000 · /app/api → :3095
 ```
 
 打 tag 觸發 CI(GitHub Actions 跨平台編譯 7 個 linux arch + 2 個 windows arch,

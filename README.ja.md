@@ -1,15 +1,31 @@
 # NexCore s-ui
 
-[简体中文](README.md) | [English](README.en.md) | **日本語** | [繁體中文](README.zh-TW.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md)<br>
+[Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Bahasa Indonesia](README.id.md) · [العربية](README.ar.md)<br>
+[Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [Українська](README.uk.md) · [فارسی](README.fa.md) · [ภาษาไทย](README.th.md) · [Polski](README.pl.md)
 
 [alireza0/s-ui](https://github.com/alireza0/s-ui) をベースに二次開発した sing-box ノード管理パネル。
 **API ファースト + 自動デプロイ + マスターパネル連携**を目標としている。自前のノードサーバーにデプロイし、業務システムやプロキシスケジューリングシステムに被管理ノードとして組み込む用途に適しており、個人のスタンドアロン運用にも向いている。
 
 > オリジナル版との違い:フロントエンドを Vue 3 + Element Plus で完全リライト、無人インストールの install.sh / update.sh、
 > デフォルト認証情報は全てランダム生成、初回インストール時からランダムポート、`/api/v1/*` の完全な REST 体系かつ
-> **[nexcore-x-ui](https://github.com/DoBestone/nexcore-x-ui) マスターパネル向け連携コードと 100% 互換**、
+> **[nexcore-x-ui](https://github.com/Tovanix2021/nexcore-x-ui) マスターパネル向け連携コードと 100% 互換**、
 > Cloudflare API Token による DNS-01 ワンクリック証明書発行 + 自動更新、API 呼び出しログ監査、
 > API ドキュメント内蔵。パス / サービス名 / ポートは上流の `s-ui` から完全に独立しており、同一マシンでの共存が可能。
+
+## Tovanix（広告）
+
+- **[プロキシサブスクリプション](https://tovanix.com/product/proxyhost)**：ノードを自分で管理せずに、複数の地域の回線を利用できます。Tovanix アプリで直接接続するほか、sing-box や Clash にサブスクリプション URL を登録して使うこともできます。
+- **[クラウドサービス](https://tovanix.com/product/cloud)**：NexCore s-ui でノードを自分で運用したい方に。軽量クラウドサーバー、VPS、専用サーバーのリージョンやスペックを比較できます。
+
+| VPS の IP タイプ | 提供地域（2026 年 12 月時点） |
+| --- | --- |
+| 住宅 IP | 中国香港、中国台湾、日本、韓国、ベトナム、アメリカ合衆国、イギリス、ドイツ |
+| ネイティブ IP | 中国香港、中国台湾、日本、韓国、シンガポール、ベトナム、アメリカ合衆国、イギリス、ドイツ |
+| デュアル ISP | 中国香港、中国台湾、日本、韓国、マレーシア、フィリピン、ベトナム、アメリカ合衆国、イギリス、ドイツ、フランス、スペイン |
+| 動的住宅 IP | 中国台湾 |
+
+[VPS のプランと月額料金を見る →](https://tovanix.com/product/cloud/vps) 地域と IP タイプで絞り込んで、現在の空き状況を確認できます。
 
 ---
 
@@ -26,37 +42,30 @@
 ## ワンライナーインストール
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh)
 ```
 
 バージョン指定:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh) v1.0.0
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh) v1.0.0
 ```
 
 強制再インストール(バイナリを上書き、**db は保持**):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/install.sh) --force
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/install.sh) --force
 ```
 
 インストール完了後、スクリプトが**ログイン情報を直接表示する**(ランダムユーザー名 / ランダムパスワード / パネル URI)。表示例:
 
 ```
-═════════════════════════════════════════════
-  nexcore-s-ui 已部署
-═════════════════════════════════════════════
-Current panel settings:
-        Panel port:      3095
-        Panel path:      /app/
-
-访问地址:
-http://1.2.3.4:3095/app/
-
-首装明文凭据 (★ 立即记录,后续只能 nexcore-s-ui 菜单重置):
-  用户名: admin_a3f9k2
-  密 码:  9KqL4mPzN2vR
+NexCore s-ui
+管理画面のポート: 3095
+管理画面のパス: /app/
+管理画面の URL: http://1.2.3.4:3095/app/
+ユーザー名: admin_a3f9k2
+パスワード: 9KqL4mPzN2vR
 ```
 
 認証情報の平文表示は**この一度きり**であり、ターミナルを閉じると二度と確認できない — 直ちに記録すること。
@@ -69,30 +78,30 @@ http://1.2.3.4:3095/app/
 
 ### サービス制御
 ```text
-nexcore-s-ui                  进入交互菜单
-nexcore-s-ui start|stop|restart  启停服务
-nexcore-s-ui status           状态摘要
-nexcore-s-ui enable|disable   开机自启
-nexcore-s-ui log              查看日志
+nexcore-s-ui                      対話メニューを開く
+nexcore-s-ui start|stop|restart   起動、停止、再起動
+nexcore-s-ui status               状態を表示
+nexcore-s-ui enable|disable       システム起動時の自動起動を有効化または無効化
+nexcore-s-ui log                  ログを表示
 ```
 
 ### インストールライフサイクル
 ```text
-nexcore-s-ui install [tag]    安装 / 升级
-nexcore-s-ui update [tag]     等价于 install (db 自动保留)
-nexcore-s-ui uninstall        卸载(连数据一起删)
+nexcore-s-ui install [tag]   インストールまたはアップグレード
+nexcore-s-ui update [tag]    インストールと同じ処理でデータベースを保持
+nexcore-s-ui uninstall       アンインストールしてデータを削除
 ```
 
 ### 認証情報 / ポート
 
 ```text
-sui admin -show                              显示当前管理员
-sui admin -username <u> -password <p>        修改账号密码
-sui setting -port <N>                        改面板端口
-sui setting -path </app/>                    改面板路径
-sui setting -subPort <N>                     改订阅端口
-sui setting -show                            显示所有 settings
-sui uri                                      打印面板访问 URL(含 LAN / 公网)
+sui admin -show                         現在の管理者を表示
+sui admin -username <u> -password <p>   ユーザー名とパスワードを変更
+sui setting -port <N>                   パネルのポートを変更
+sui setting -path </app/>               パネルのパスを変更
+sui setting -subPort <N>                サブスクリプション用ポートを変更
+sui setting -show                       設定を表示
+sui uri                                 LAN 内と外部公開用の URL を表示
 ```
 
 > `sui` は下層のバイナリ(`/usr/local/nexcore-s-ui/sui`)、`nexcore-s-ui` は systemd /
@@ -142,18 +151,18 @@ API での実行版:
 ```bash
 TOKEN=...  ; CF=...  ; BASE=http://node:3095/app/api/v1
 
-# 1) 查可签发的 zone
+# ゾーンの一覧を取得
 curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X POST -d "{\"token\":\"$CF\"}" $BASE/sui/cloudflare/zones
 
-# 2) 加 A 记录(随机前缀)
+# ランダムなプレフィックスで A レコードを追加
 curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X POST $BASE/sui/cloudflare/dns/upsert-a -d "{
     \"token\":\"$CF\",\"zoneId\":\"<zone-id>\",
     \"random\":true,\"prefix\":\"nodeA\",
     \"ip\":\"1.2.3.4\",\"proxied\":false}"
 
-# 3) 生成内嵌 ACME 配置的 TLS 记录
+# ACME 設定を指定して TLS エントリーを作成
 curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X POST $BASE/sui/cloudflare/tls/issue -d "{
     \"name\":\"cf-auto\",\"fqdn\":\"nodeA-x9k3m2.example.com\",
@@ -198,20 +207,20 @@ curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
 ```bash
 TOKEN=...  ; BASE=http://node:3095/app/api/v1
 
-# 健康
+# ヘルスチェック
 curl $BASE/health
 
-# 当前身份
+# 現在の認証ユーザー
 curl -H "Authorization: Bearer $TOKEN" $BASE/me
 
-# 列出所有入站
+# インバウンドの一覧を取得
 curl -H "Authorization: Bearer $TOKEN" $BASE/inbounds
 
-# 改面板订阅端口
+# サブスクリプション用ポートを変更
 curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X PATCH $BASE/settings -d '{"subPort":3199}'
 
-# 客户端流量
+# クライアントの通信量
 curl -H "Authorization: Bearer $TOKEN" $BASE/clients/alice/traffic
 ```
 
@@ -219,16 +228,16 @@ curl -H "Authorization: Bearer $TOKEN" $BASE/clients/alice/traffic
 
 ## nexcore-x-ui マスターパネルとの連携
 
-`/api/v1` は [nexcore-x-ui](https://github.com/DoBestone/nexcore-x-ui) の REST 形態を完全にミラーしている:
+`/api/v1` は [nexcore-x-ui](https://github.com/Tovanix2021/nexcore-x-ui) の REST 形態を完全にミラーしている:
 **同一のパスレイアウト、同一の認証ヘッダー、同一のレスポンス形式、同一のステータスコード、同一のエラーコード命名、unix ミリ秒タイムスタンプ**。
 x-ui 向けに書いたマスターパネル連携コードは、そのまま本ノードに向けるだけで修正不要:
 
 ```diff
-- HOST=https://x-node.example.com/api/v1     # nexcore-x-ui 节点
-+ HOST=https://s-node.example.com/app/api/v1 # nexcore-s-ui 节点
-  # 同样的 Authorization: Bearer <token>
-  # 同样的 {data} / {error,code,message} 响应壳
-  # 同样的 HTTP 状态码语义
+- HOST=https://x-node.example.com/api/v1     # nexcore-x-ui
++ HOST=https://s-node.example.com/app/api/v1 # nexcore-s-ui
+  # Authorization: Bearer <token>
+  # {data} / {error,code,message}
+  # HTTP
 ```
 
 差異は schema 層のみ:`/inbounds` が返す settings は sing-box プロトコル(xray ではない)であり、
@@ -242,15 +251,15 @@ x-ui 向けに書いたマスターパネル連携コードは、そのまま本
 CLI(インストール済みマシン):
 
 ```bash
-nexcore-s-ui update            # 升级到最新 release
-nexcore-s-ui update v1.0.0     # 升级 / 降级到指定 tag
+nexcore-s-ui update            # 最新リリース
+nexcore-s-ui update v1.0.0     # タグを指定
 ```
 
 ワンライナースクリプト(CLI の事前インストール不要。自動化された一括アップグレードに最適):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/update.sh)
-bash <(curl -fsSL https://raw.githubusercontent.com/DoBestone/nexcore-s-ui/main/update.sh) v1.0.0
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/update.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Tovanix2021/nexcore-s-ui/main/update.sh) v1.0.0
 ```
 
 `update.sh` と `install.sh` の違い:`db/` には触れない(データベース + TLS + クライアント記録を完全保持)、
@@ -278,7 +287,7 @@ migrate → サービス起動**のみ。完全な再インストールには `i
 | `SUI_BIN_FOLDER` | `bin` | sing-box 子プロセスのディレクトリ |
 | `SUI_LOG_LEVEL` | `info` | `debug` / `info` / `warn` / `error` |
 | `SUI_DEBUG` | `false` | デバッグモード |
-| `GH_OWNER` / `GH_REPO` | `DoBestone` / `nexcore-s-ui` | 自己更新の取得元(install.sh / update.sh) |
+| `GH_OWNER` / `GH_REPO` | スクリプトを参照: [install.sh](install.sh) / [update.sh](update.sh) | 自己更新の取得元(install.sh / update.sh) |
 | `INSTALL_DIR` | `/usr/local/nexcore-s-ui` | カスタムインストールディレクトリ(install.sh / update.sh) |
 
 ---
@@ -307,7 +316,7 @@ migrate → サービス起動**のみ。完全な再インストールには `i
 ## 開発
 
 ```bash
-git clone https://github.com/DoBestone/nexcore-s-ui.git
+git clone https://github.com/Tovanix2021/nexcore-s-ui.git
 cd nexcore-s-ui
 ./build.sh
 ```
@@ -321,7 +330,7 @@ cd nexcore-s-ui
 ```bash
 cd frontend
 npm i
-npm run dev    # vite dev server, 默认 :3000,代理 /app/api → :3095
+npm run dev    # Vite :3000 · /app/api → :3095
 ```
 
 tag を打つと CI がトリガーされる(GitHub Actions が 7 つの linux arch + 2 つの windows arch をクロスコンパイルし、
